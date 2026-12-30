@@ -10,13 +10,13 @@ An AI agent that answers the phone for a home repair company. It answers questio
 
 ```mermaid
 flowchart LR
-    caller([Caller]) -->|speech to text| call[Call]
-    call <--> model[LLM on OpenRouter]
-    call <--> tools[Tools]
+    caller([Caller]) -->|speech to text| agent[Agent]
+    agent <--> model[LLM on OpenRouter]
+    agent <--> tools[Tools]
     tools <--> db[(SQLite)]
-    call -->|sentence by sentence| voice[ElevenLabs]
+    agent -->|sentence by sentence| voice[ElevenLabs]
     voice --> caller
-    call -->|emergency, failure or request| person([Person])
+    agent -->|emergency, failure or request| person([Person])
 ```
 
 The model runs the conversation, but the code decides what gets booked:
